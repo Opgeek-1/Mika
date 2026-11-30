@@ -88,6 +88,18 @@ class ProviderPresetsTest {
         assertTrue(form.copy(apiKey = "test-key").canTest)
     }
 
+    @Test fun worldRouterUsesTheCompatibleEndpointAndRequiresTheUsersKey() {
+        val wr = preset("WorldRouter")
+        assertEquals(ProviderConfig.Kind.OpenAiCompat, wr.kind)
+        assertEquals("https://inference-api.worldrouter.ai/v1", wr.baseUrl)
+        assertTrue(wr.familyTokens.isEmpty())
+        assertEquals(wr, ProviderPresets.forHost("https://inference-api.worldrouter.ai/v1/models"))
+        val form = AddForm.of(wr)
+        assertTrue(form.keyRequired)
+        assertFalse(form.canTest)
+        assertTrue(form.copy(apiKey = "test-key").canTest)
+    }
+
     /** Coding Plan 的 Key 和标准 API 不通用;地址要落在官方分开的 OpenAI 兼容端点上。 */
     @Test fun codingPlanUsesItsOwnDocumentedEndpoint() {
         val standard = preset("智谱")

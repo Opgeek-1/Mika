@@ -32,6 +32,13 @@ class AllowanceRouteTest {
         assertEquals(AllowanceRoute(), route("https://amr-link.open-design.ai.example.test/v1"))
     }
 
+    @Test fun worldRouterOpensItsCreditsPageWithoutAnAutomaticKeyQuery() {
+        val wr = route("https://inference-api.worldrouter.ai/v1")
+        assertEquals("https://www.worldrouter.ai/dashboard/credits", wr.dashboard)
+        assertNull(wr.source)
+        assertEquals(AllowanceRoute(), route("https://inference-api.worldrouter.ai.example.test/v1"))
+    }
+
     @Test fun onlyRecognizedOfficialAddressesCanUseTheSavedKey() {
         assertEquals(AllowanceSource.DeepSeek, route("https://api.deepseek.com/v1/").source)
         assertEquals(AllowanceSource.Kimi, route("https://api.moonshot.cn/v1/").source)
